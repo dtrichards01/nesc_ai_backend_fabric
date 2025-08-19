@@ -1,0 +1,21 @@
+---
+gpu-1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.55.10.21
+gpu-2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.55.10.22
+rail-1:
+    username: admin
+    password: NokiaSrl1!
+    platform: nokia_srlinux
+    hostname: 172.55.10.11
+rail-2:
+    username: admin
+    password: NokiaSrl1!
+    platform: nokia_srlinux
+    hostname: 172.55.10.12

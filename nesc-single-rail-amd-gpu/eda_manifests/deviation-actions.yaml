@@ -1,0 +1,16 @@
+apiVersion: core.eda.nokia.com/v1
+kind: DeviationAction
+metadata:
+  name: 'accept-all-deviations-on-rail-1'
+  namespace: ai-fabric-1-tier
+  labels: {}
+  annotations: {}
+spec:
+  nodeEndpoint: rail-1
+  actions:
+    - path: '.'
+      action: setAccept
+      recurse: true
+
+---
+
