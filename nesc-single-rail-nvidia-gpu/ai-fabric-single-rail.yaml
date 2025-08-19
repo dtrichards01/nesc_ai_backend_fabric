@@ -1,0 +1,345 @@
+name: ai-fabric-single-rail
+prefix: ""
+
+mgmt:
+  network: mgmt-net
+  ipv4-subnet: 172.50.10.0/24
+
+topology:
+  kinds:
+    nokia_srlinux:
+      image: ghcr.io/nokia/srlinux:25.3.1
+      type: ixrh4
+    linux:
+      image: ghcr.io/srl-labs/network-multitool
+      type: linux
+      binds:
+        - gpu-base-configs:/config
+
+  nodes:
+
+    # AI Rail H4 Switches - 8 switches in rail configuration
+    rail-01:
+      kind: nokia_srlinux
+      mgmt-ipv4: 172.50.10.11
+#      binds:
+#        - srl-configs/rail-01.cfg:/home/admin/rail-01.cfg
+      labels:
+        topoViewer-role: leaf
+        topoViewer-group: "Data Center Stripe01"
+        topoViewer-groupLevel: 2
+        graph-posX: "-98"
+        graph-posY: "258"
+        graph-group: Data Center Stripe01
+        graph-level: "2"
+        graph-groupLabelPos: bottom-center
+
+    rail-02:
+      kind: nokia_srlinux
+      mgmt-ipv4: 172.50.10.12
+#      binds:
+#        - srl-configs/rail-02.cfg:/home/admin/rail-02.cfg
+      labels:
+        topoViewer-role: leaf
+        topoViewer-group: "Data Center Stripe01"
+        graph-posX: "32"
+        graph-posY: "258"
+        graph-group: Data Center Stripe01
+        graph-level: "2"
+        graph-groupLabelPos: bottom-center
+
+
+    rail-03:
+      kind: nokia_srlinux
+      mgmt-ipv4: 172.50.10.13
+#      binds:
+#        - srl-configs/rail-03.cfg:/home/admin/rail-03.cfg
+      labels:
+        topoViewer-role: leaf
+        topoViewer-group: "Data Center Stripe01"
+        topoViewer-groupLevel: 2
+        graph-posX: "162"
+        graph-posY: "258"
+        graph-group: Data Center Stripe01
+        graph-level: "2"
+        graph-groupLabelPos: bottom-center
+
+    rail-04:
+      kind: nokia_srlinux
+      mgmt-ipv4: 172.50.10.14
+#      binds:
+#        - srl-configs/rail-04.cfg:/home/admin/rail-04.cfg
+      labels:
+        topoViewer-role: leaf
+        topoViewer-group: "Data Center Stripe01"
+        topoViewer-groupLevel: 2
+        graph-posX: "192"
+        graph-posY: "258"
+        graph-group: Data Center Stripe01
+        graph-level: "2"
+        graph-groupLabelPos: bottom-center
+          
+    rail-05:
+      kind: nokia_srlinux
+      mgmt-ipv4: 172.50.10.15
+#      binds:
+#        - srl-configs/rail-05.cfg:/home/admin/rail-05.cfg
+      labels:
+        topoViewer-role: leaf
+        topoViewer-group: "Data Center Stripe01"
+        topoViewer-groupLevel: 2
+        graph-posX: "222"
+        graph-posY: "258"
+        graph-group: Data Center Stripe01
+        graph-level: "2"
+        graph-groupLabelPos: bottom-center
+
+    rail-06:
+      kind: nokia_srlinux
+      mgmt-ipv4: 172.50.10.16
+#      binds:
+#        - srl-configs/rail-06.cfg:/home/admin/rail-06.cfg
+      labels:
+        topoViewer-role: leaf
+        topoViewer-group: "Data Center Stripe01"
+        topoViewer-groupLevel: 2
+        graph-posX: "352"
+        graph-posY: "258"
+        graph-group: Data Center Stripe01
+        graph-level: "2"
+        graph-groupLabelPos: bottom-center
+
+    rail-07:
+      kind: nokia_srlinux
+      mgmt-ipv4: 172.50.10.17
+#      binds:
+#        - srl-configs/rail-07.cfg:/home/admin/rail-07.cfg
+      labels:
+        topoViewer-role: leaf
+        topoViewer-group: "Data Center Stripe01"
+        topoViewer-groupLevel: 2
+        graph-posX: "482"
+        graph-posY: "258"
+        graph-group: Data Center Stripe01
+        graph-level: "2"
+        graph-groupLabelPos: bottom-center
+
+    rail-08:
+      kind: nokia_srlinux
+      mgmt-ipv4: 172.50.10.18
+#      binds:
+#        - srl-configs/rail-08.cfg:/home/admin/rail-08.cfg
+      labels:
+        topoViewer-role: leaf
+        topoViewer-group: "Data Center Stripe01"
+        topoViewer-groupLevel: 2
+        graph-posX: "612"
+        graph-posY: "258"
+        graph-group: Data Center Stripe01
+        graph-level: "2"
+        graph-groupLabelPos: bottom-center
+       
+
+    # GPU Servers
+    gpu-srv-1:
+      kind: linux
+      mgmt-ipv4: 172.50.10.21
+      group: "AI GPU Server01"
+      exec:
+        - bash /config/gpu-01.sh
+      labels:
+        topoViewer-role: gpu
+        topoViewer-group: "GPU Servers Stripe01"
+        topoViewer-groupLevel: 4
+        graph-posX: "-105"
+        graph-posY: "506"
+        graph-group: GPU Servers Stripe01
+        graph-level: "4"
+        graph-groupLabelPos: bottom-center
+    gpu-srv-2:
+      kind: linux
+      mgmt-ipv4: 172.50.10.22
+      group: "AI GPU Server02"
+      exec:
+        - bash /config/gpu-02.sh
+      labels:
+        topoViewer-role: gpu
+        topoViewer-group: "GPU Servers Stripe01"
+        topoViewer-groupLevel: 4
+        graph-posX: "27"
+        graph-posY: "506"
+        graph-group: GPU Servers Stripe01
+        graph-level: "4"
+        graph-groupLabelPos: bottom-center
+    gpu-srv-3:
+      kind: linux
+      mgmt-ipv4: 172.50.10.23
+      group: "AI GPU Server03"
+      exec:
+        - bash /config/gpu-03.sh
+      labels:
+        topoViewer-role: gpu
+        topoViewer-group: "GPU Servers Stripe01"
+        topoViewer-groupLevel: 4
+        graph-posX: "160"
+        graph-posY: "506"
+        graph-group: GPU Servers Stripe01
+        graph-level: "4"
+        graph-groupLabelPos: bottom-center
+    gpu-srv-4:
+      kind: linux
+      mgmt-ipv4: 172.50.10.24
+      group: "AI GPU Server04"
+      exec:
+        - bash /config/gpu-04.sh
+      labels:
+        topoViewer-role: gpu
+        topoViewer-group: "GPU Servers Stripe01"
+        topoViewer-groupLevel: 4
+        graph-posX: "293"
+        graph-posY: "506"
+        graph-group: GPU Servers Stripe01
+        graph-level: "4"
+        graph-groupLabelPos: bottom-center
+    gpu-srv-5:
+      kind: linux
+      mgmt-ipv4: 172.50.10.25
+      exec:
+        - bash /config/gpu-05.sh      
+      group: "AI GPU Server05"
+      labels:
+        topoViewer-role: gpu
+        topoViewer-group: "GPU Servers Stripe01"
+        topoViewer-groupLevel: 4
+        graph-posX: "425"
+        graph-posY: "506"
+        graph-group: GPU Servers Stripe01
+        graph-level: "4"
+        graph-groupLabelPos: bottom-center
+    gpu-srv-6:
+      kind: linux
+      mgmt-ipv4: 172.50.10.26
+      group: "AI GPU Server06"
+      exec:
+        - bash /config/gpu-06.sh
+      labels:
+        topoViewer-role: gpu
+        topoViewer-group: "GPU Servers Stripe01"
+        topoViewer-groupLevel: 4
+        graph-posX: "558"
+        graph-posY: "506"
+        graph-group: GPU Servers Stripe01
+        graph-level: "4"
+        graph-groupLabelPos: bottom-center
+    gpu-srv-7:
+      kind: linux
+      mgmt-ipv4: 172.50.10.27
+      group: "AI GPU Server07"
+      exec:
+        - bash /config/gpu-07.sh  
+      labels:
+        topoViewer-role: gpu
+        topoViewer-group: "GPU Servers Stripe01"
+        topoViewer-groupLevel: 4
+        graph-posX: "690"
+        graph-posY: "506"
+        graph-group: GPU Servers Stripe01
+        graph-level: "4"
+        graph-groupLabelPos: bottom-center
+    gpu-srv-8:
+      kind: linux
+      mgmt-ipv4: 172.50.10.28
+      group: "AI GPU Server08"
+      exec:
+        - bash /config/gpu-08.sh  
+      labels:
+        topoViewer-role: gpu
+        topoViewer-group: "GPU Servers Stripe01"
+        topoViewer-groupLevel: 4
+        graph-posX: "823"
+        graph-posY: "506"
+        graph-group: GPU Servers Stripe01
+        graph-level: "4"
+        graph-groupLabelPos: bottom-center
+
+  links:
+    # Rail 01
+    - endpoints: [ "rail-01:e1-1", "gpu-srv-1:eth1" ]
+    - endpoints: [ "rail-01:e1-2", "gpu-srv-2:eth1" ]
+    - endpoints: [ "rail-01:e1-3", "gpu-srv-3:eth1" ]
+    - endpoints: [ "rail-01:e1-4", "gpu-srv-4:eth1" ]
+    - endpoints: [ "rail-01:e1-5", "gpu-srv-5:eth1" ]
+    - endpoints: [ "rail-01:e1-6", "gpu-srv-6:eth1" ]
+    - endpoints: [ "rail-01:e1-7", "gpu-srv-7:eth1" ]
+    - endpoints: [ "rail-01:e1-8", "gpu-srv-8:eth1" ]
+
+    # Rail 02
+    - endpoints: [ "rail-02:e1-1", "gpu-srv-1:eth2" ]
+    - endpoints: [ "rail-02:e1-2", "gpu-srv-2:eth2" ]
+    - endpoints: [ "rail-02:e1-3", "gpu-srv-3:eth2" ]
+    - endpoints: [ "rail-02:e1-4", "gpu-srv-4:eth2" ]
+    - endpoints: [ "rail-02:e1-5", "gpu-srv-5:eth2" ]
+    - endpoints: [ "rail-02:e1-6", "gpu-srv-6:eth2" ]
+    - endpoints: [ "rail-02:e1-7", "gpu-srv-7:eth2" ]
+    - endpoints: [ "rail-02:e1-8", "gpu-srv-8:eth2" ]
+
+
+    # Rail 03
+    - endpoints: [ "rail-03:e1-1", "gpu-srv-1:eth3" ]
+    - endpoints: [ "rail-03:e1-2", "gpu-srv-2:eth3" ]
+    - endpoints: [ "rail-03:e1-3", "gpu-srv-3:eth3" ]
+    - endpoints: [ "rail-03:e1-4", "gpu-srv-4:eth3" ]
+    - endpoints: [ "rail-03:e1-5", "gpu-srv-5:eth3" ]
+    - endpoints: [ "rail-03:e1-6", "gpu-srv-6:eth3" ]
+    - endpoints: [ "rail-03:e1-7", "gpu-srv-7:eth3" ]
+    - endpoints: [ "rail-03:e1-8", "gpu-srv-8:eth3" ]
+
+    # Rail 04
+    - endpoints: [ "rail-04:e1-1", "gpu-srv-1:eth4" ]
+    - endpoints: [ "rail-04:e1-2", "gpu-srv-2:eth4" ]
+    - endpoints: [ "rail-04:e1-3", "gpu-srv-3:eth4" ]
+    - endpoints: [ "rail-04:e1-4", "gpu-srv-4:eth4" ]
+    - endpoints: [ "rail-04:e1-5", "gpu-srv-5:eth4" ]
+    - endpoints: [ "rail-04:e1-6", "gpu-srv-6:eth4" ]
+    - endpoints: [ "rail-04:e1-7", "gpu-srv-7:eth4" ]
+    - endpoints: [ "rail-04:e1-8", "gpu-srv-8:eth4" ]
+      
+    # Rail 05
+    - endpoints: [ "rail-05:e1-1", "gpu-srv-1:eth5" ]
+    - endpoints: [ "rail-05:e1-2", "gpu-srv-2:eth5" ]
+    - endpoints: [ "rail-05:e1-3", "gpu-srv-3:eth5" ]
+    - endpoints: [ "rail-05:e1-4", "gpu-srv-4:eth5" ]
+    - endpoints: [ "rail-05:e1-5", "gpu-srv-5:eth5" ]
+    - endpoints: [ "rail-05:e1-6", "gpu-srv-6:eth5" ]
+    - endpoints: [ "rail-05:e1-7", "gpu-srv-7:eth5" ]
+    - endpoints: [ "rail-05:e1-8", "gpu-srv-8:eth5" ]
+
+    # Rail 06
+    - endpoints: [ "rail-06:e1-1", "gpu-srv-1:eth6" ]
+    - endpoints: [ "rail-06:e1-2", "gpu-srv-2:eth6" ]
+    - endpoints: [ "rail-06:e1-3", "gpu-srv-3:eth6" ]
+    - endpoints: [ "rail-06:e1-4", "gpu-srv-4:eth6" ]
+    - endpoints: [ "rail-06:e1-5", "gpu-srv-5:eth6" ]
+    - endpoints: [ "rail-06:e1-6", "gpu-srv-6:eth6" ]
+    - endpoints: [ "rail-06:e1-7", "gpu-srv-7:eth6" ]
+    - endpoints: [ "rail-06:e1-8", "gpu-srv-8:eth6" ]
+
+    # Rail 07
+    - endpoints: [ "rail-07:e1-1", "gpu-srv-1:eth7" ]
+    - endpoints: [ "rail-07:e1-2", "gpu-srv-2:eth7" ]
+    - endpoints: [ "rail-07:e1-3", "gpu-srv-3:eth7" ]
+    - endpoints: [ "rail-07:e1-4", "gpu-srv-4:eth7" ]
+    - endpoints: [ "rail-07:e1-5", "gpu-srv-5:eth7" ]
+    - endpoints: [ "rail-07:e1-6", "gpu-srv-6:eth7" ]
+    - endpoints: [ "rail-07:e1-7", "gpu-srv-7:eth7" ]
+    - endpoints: [ "rail-07:e1-8", "gpu-srv-8:eth7" ]
+
+    # Rail 08
+    - endpoints: [ "rail-08:e1-1", "gpu-srv-1:eth8" ]
+    - endpoints: [ "rail-08:e1-2", "gpu-srv-2:eth8" ]
+    - endpoints: [ "rail-08:e1-3", "gpu-srv-3:eth8" ]
+    - endpoints: [ "rail-08:e1-4", "gpu-srv-4:eth8" ]
+    - endpoints: [ "rail-08:e1-5", "gpu-srv-5:eth8" ]
+    - endpoints: [ "rail-08:e1-6", "gpu-srv-6:eth8" ]
+    - endpoints: [ "rail-08:e1-7", "gpu-srv-7:eth8" ]
+    - endpoints: [ "rail-08:e1-8", "gpu-srv-8:eth8" ]
