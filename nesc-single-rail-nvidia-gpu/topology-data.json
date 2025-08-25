@@ -1,0 +1,1828 @@
+{
+  "name": "ai-fabric-single-rail",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "",
+      "mgmt": {
+        "network": "mgmt-net",
+        "bridge": "br-369e1be50fcc",
+        "ipv4-subnet": "172.50.10.0/24",
+        "ipv4-gw": "172.50.10.1",
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "gpu-srv-1": {
+      "index": "0",
+      "shortname": "gpu-srv-1",
+      "longname": "gpu-srv-1",
+      "fqdn": "gpu-srv-1.ai-fabric-single-rail.io",
+      "group": "AI GPU Server01",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-1",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.21",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "AI GPU Server01",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-1",
+        "clab-node-longname": "gpu-srv-1",
+        "clab-node-name": "gpu-srv-1",
+        "clab-node-type": "linux",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "GPU Servers Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "4",
+        "graph-posX": "-105",
+        "graph-posY": "506",
+        "topoViewer-group": "GPU Servers Stripe01",
+        "topoViewer-groupLevel": "4",
+        "topoViewer-role": "gpu"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "gpu-srv-2": {
+      "index": "1",
+      "shortname": "gpu-srv-2",
+      "longname": "gpu-srv-2",
+      "fqdn": "gpu-srv-2.ai-fabric-single-rail.io",
+      "group": "AI GPU Server02",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-2",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.22",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "AI GPU Server02",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-2",
+        "clab-node-longname": "gpu-srv-2",
+        "clab-node-name": "gpu-srv-2",
+        "clab-node-type": "linux",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "GPU Servers Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "4",
+        "graph-posX": "27",
+        "graph-posY": "506",
+        "topoViewer-group": "GPU Servers Stripe01",
+        "topoViewer-groupLevel": "4",
+        "topoViewer-role": "gpu"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "gpu-srv-3": {
+      "index": "2",
+      "shortname": "gpu-srv-3",
+      "longname": "gpu-srv-3",
+      "fqdn": "gpu-srv-3.ai-fabric-single-rail.io",
+      "group": "AI GPU Server03",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-3",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.23",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "AI GPU Server03",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-3",
+        "clab-node-longname": "gpu-srv-3",
+        "clab-node-name": "gpu-srv-3",
+        "clab-node-type": "linux",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "GPU Servers Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "4",
+        "graph-posX": "160",
+        "graph-posY": "506",
+        "topoViewer-group": "GPU Servers Stripe01",
+        "topoViewer-groupLevel": "4",
+        "topoViewer-role": "gpu"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "gpu-srv-4": {
+      "index": "3",
+      "shortname": "gpu-srv-4",
+      "longname": "gpu-srv-4",
+      "fqdn": "gpu-srv-4.ai-fabric-single-rail.io",
+      "group": "AI GPU Server04",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-4",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.24",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "AI GPU Server04",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-4",
+        "clab-node-longname": "gpu-srv-4",
+        "clab-node-name": "gpu-srv-4",
+        "clab-node-type": "linux",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "GPU Servers Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "4",
+        "graph-posX": "293",
+        "graph-posY": "506",
+        "topoViewer-group": "GPU Servers Stripe01",
+        "topoViewer-groupLevel": "4",
+        "topoViewer-role": "gpu"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "gpu-srv-5": {
+      "index": "4",
+      "shortname": "gpu-srv-5",
+      "longname": "gpu-srv-5",
+      "fqdn": "gpu-srv-5.ai-fabric-single-rail.io",
+      "group": "AI GPU Server05",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-5",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.25",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "AI GPU Server05",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-5",
+        "clab-node-longname": "gpu-srv-5",
+        "clab-node-name": "gpu-srv-5",
+        "clab-node-type": "linux",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "GPU Servers Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "4",
+        "graph-posX": "425",
+        "graph-posY": "506",
+        "topoViewer-group": "GPU Servers Stripe01",
+        "topoViewer-groupLevel": "4",
+        "topoViewer-role": "gpu"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "gpu-srv-6": {
+      "index": "5",
+      "shortname": "gpu-srv-6",
+      "longname": "gpu-srv-6",
+      "fqdn": "gpu-srv-6.ai-fabric-single-rail.io",
+      "group": "AI GPU Server06",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-6",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.26",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "AI GPU Server06",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-6",
+        "clab-node-longname": "gpu-srv-6",
+        "clab-node-name": "gpu-srv-6",
+        "clab-node-type": "linux",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "GPU Servers Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "4",
+        "graph-posX": "558",
+        "graph-posY": "506",
+        "topoViewer-group": "GPU Servers Stripe01",
+        "topoViewer-groupLevel": "4",
+        "topoViewer-role": "gpu"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "gpu-srv-7": {
+      "index": "6",
+      "shortname": "gpu-srv-7",
+      "longname": "gpu-srv-7",
+      "fqdn": "gpu-srv-7.ai-fabric-single-rail.io",
+      "group": "AI GPU Server07",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-7",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.27",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "AI GPU Server07",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-7",
+        "clab-node-longname": "gpu-srv-7",
+        "clab-node-name": "gpu-srv-7",
+        "clab-node-type": "linux",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "GPU Servers Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "4",
+        "graph-posX": "690",
+        "graph-posY": "506",
+        "topoViewer-group": "GPU Servers Stripe01",
+        "topoViewer-groupLevel": "4",
+        "topoViewer-role": "gpu"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "gpu-srv-8": {
+      "index": "7",
+      "shortname": "gpu-srv-8",
+      "longname": "gpu-srv-8",
+      "fqdn": "gpu-srv-8.ai-fabric-single-rail.io",
+      "group": "AI GPU Server08",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-8",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.28",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "AI GPU Server08",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/gpu-srv-8",
+        "clab-node-longname": "gpu-srv-8",
+        "clab-node-name": "gpu-srv-8",
+        "clab-node-type": "linux",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "GPU Servers Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "4",
+        "graph-posX": "823",
+        "graph-posY": "506",
+        "topoViewer-group": "GPU Servers Stripe01",
+        "topoViewer-groupLevel": "4",
+        "topoViewer-role": "gpu"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "rail-01": {
+      "index": "8",
+      "shortname": "rail-01",
+      "longname": "rail-01",
+      "fqdn": "rail-01.ai-fabric-single-rail.io",
+      "group": "",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-01",
+      "kind": "nokia_srlinux",
+      "image": "ghcr.io/nokia/srlinux:25.3.1",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "1a:52:08:00:00:00",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_srlinux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-01",
+        "clab-node-longname": "rail-01",
+        "clab-node-name": "rail-01",
+        "clab-node-type": "ixrh4",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "Data Center Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "2",
+        "graph-posX": "-98",
+        "graph-posY": "258",
+        "topoViewer-group": "Data Center Stripe01",
+        "topoViewer-groupLevel": "2",
+        "topoViewer-role": "leaf"
+      },
+      "port-bindings": [
+      ]
+    },
+    "rail-02": {
+      "index": "9",
+      "shortname": "rail-02",
+      "longname": "rail-02",
+      "fqdn": "rail-02.ai-fabric-single-rail.io",
+      "group": "",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-02",
+      "kind": "nokia_srlinux",
+      "image": "ghcr.io/nokia/srlinux:25.3.1",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "1a:69:09:00:00:00",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_srlinux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-02",
+        "clab-node-longname": "rail-02",
+        "clab-node-name": "rail-02",
+        "clab-node-type": "ixrh4",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "Data Center Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "2",
+        "graph-posX": "32",
+        "graph-posY": "258",
+        "topoViewer-group": "Data Center Stripe01",
+        "topoViewer-role": "leaf"
+      },
+      "port-bindings": [
+      ]
+    },
+    "rail-03": {
+      "index": "10",
+      "shortname": "rail-03",
+      "longname": "rail-03",
+      "fqdn": "rail-03.ai-fabric-single-rail.io",
+      "group": "",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-03",
+      "kind": "nokia_srlinux",
+      "image": "ghcr.io/nokia/srlinux:25.3.1",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.13",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "1a:5b:0a:00:00:00",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_srlinux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-03",
+        "clab-node-longname": "rail-03",
+        "clab-node-name": "rail-03",
+        "clab-node-type": "ixrh4",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "Data Center Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "2",
+        "graph-posX": "162",
+        "graph-posY": "258",
+        "topoViewer-group": "Data Center Stripe01",
+        "topoViewer-groupLevel": "2",
+        "topoViewer-role": "leaf"
+      },
+      "port-bindings": [
+      ]
+    },
+    "rail-04": {
+      "index": "11",
+      "shortname": "rail-04",
+      "longname": "rail-04",
+      "fqdn": "rail-04.ai-fabric-single-rail.io",
+      "group": "",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-04",
+      "kind": "nokia_srlinux",
+      "image": "ghcr.io/nokia/srlinux:25.3.1",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.14",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "1a:12:0b:00:00:00",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_srlinux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-04",
+        "clab-node-longname": "rail-04",
+        "clab-node-name": "rail-04",
+        "clab-node-type": "ixrh4",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "Data Center Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "2",
+        "graph-posX": "192",
+        "graph-posY": "258",
+        "topoViewer-group": "Data Center Stripe01",
+        "topoViewer-groupLevel": "2",
+        "topoViewer-role": "leaf"
+      },
+      "port-bindings": [
+      ]
+    },
+    "rail-05": {
+      "index": "12",
+      "shortname": "rail-05",
+      "longname": "rail-05",
+      "fqdn": "rail-05.ai-fabric-single-rail.io",
+      "group": "",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-05",
+      "kind": "nokia_srlinux",
+      "image": "ghcr.io/nokia/srlinux:25.3.1",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.15",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "1a:a9:0c:00:00:00",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_srlinux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-05",
+        "clab-node-longname": "rail-05",
+        "clab-node-name": "rail-05",
+        "clab-node-type": "ixrh4",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "Data Center Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "2",
+        "graph-posX": "222",
+        "graph-posY": "258",
+        "topoViewer-group": "Data Center Stripe01",
+        "topoViewer-groupLevel": "2",
+        "topoViewer-role": "leaf"
+      },
+      "port-bindings": [
+      ]
+    },
+    "rail-06": {
+      "index": "13",
+      "shortname": "rail-06",
+      "longname": "rail-06",
+      "fqdn": "rail-06.ai-fabric-single-rail.io",
+      "group": "",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-06",
+      "kind": "nokia_srlinux",
+      "image": "ghcr.io/nokia/srlinux:25.3.1",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.16",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "1a:6a:0d:00:00:00",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_srlinux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-06",
+        "clab-node-longname": "rail-06",
+        "clab-node-name": "rail-06",
+        "clab-node-type": "ixrh4",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "Data Center Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "2",
+        "graph-posX": "352",
+        "graph-posY": "258",
+        "topoViewer-group": "Data Center Stripe01",
+        "topoViewer-groupLevel": "2",
+        "topoViewer-role": "leaf"
+      },
+      "port-bindings": [
+      ]
+    },
+    "rail-07": {
+      "index": "14",
+      "shortname": "rail-07",
+      "longname": "rail-07",
+      "fqdn": "rail-07.ai-fabric-single-rail.io",
+      "group": "",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-07",
+      "kind": "nokia_srlinux",
+      "image": "ghcr.io/nokia/srlinux:25.3.1",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.17",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "1a:00:0e:00:00:00",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_srlinux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-07",
+        "clab-node-longname": "rail-07",
+        "clab-node-name": "rail-07",
+        "clab-node-type": "ixrh4",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "Data Center Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "2",
+        "graph-posX": "482",
+        "graph-posY": "258",
+        "topoViewer-group": "Data Center Stripe01",
+        "topoViewer-groupLevel": "2",
+        "topoViewer-role": "leaf"
+      },
+      "port-bindings": [
+      ]
+    },
+    "rail-08": {
+      "index": "15",
+      "shortname": "rail-08",
+      "longname": "rail-08",
+      "fqdn": "rail-08.ai-fabric-single-rail.io",
+      "group": "",
+      "labdir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-08",
+      "kind": "nokia_srlinux",
+      "image": "ghcr.io/nokia/srlinux:25.3.1",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.50.10.18",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "1a:4a:0f:00:00:00",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-369e1be50fcc",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_srlinux",
+        "clab-node-lab-dir": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/clab-ai-fabric-single-rail/rail-08",
+        "clab-node-longname": "rail-08",
+        "clab-node-name": "rail-08",
+        "clab-node-type": "ixrh4",
+        "clab-owner": "ubuntu",
+        "clab-topo-file": "/home/ubuntu/ai_topo/ai-fabric-demo/single-tier-rail/nesc-single-rail-nvidia-gpu/ai-fabric-single-rail.yaml",
+        "containerlab": "ai-fabric-single-rail",
+        "graph-group": "Data Center Stripe01",
+        "graph-groupLabelPos": "bottom-center",
+        "graph-level": "2",
+        "graph-posX": "612",
+        "graph-posY": "258",
+        "topoViewer-group": "Data Center Stripe01",
+        "topoViewer-groupLevel": "2",
+        "topoViewer-role": "leaf"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "a": {
+        "node": "rail-01",
+        "interface": "e1-1",
+        "mac": "aa:c1:ab:f0:d1:78",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-1",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:c7:a3:25",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-01",
+        "interface": "e1-2",
+        "mac": "aa:c1:ab:d5:66:ae",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-2",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:49:6f:89",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-01",
+        "interface": "e1-3",
+        "mac": "aa:c1:ab:21:b1:36",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-3",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:44:94:64",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-01",
+        "interface": "e1-4",
+        "mac": "aa:c1:ab:4e:04:5b",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-4",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:fa:cd:11",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-01",
+        "interface": "e1-5",
+        "mac": "aa:c1:ab:f2:09:c1",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-5",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:ef:7c:ab",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-01",
+        "interface": "e1-6",
+        "mac": "aa:c1:ab:c8:4e:d2",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-6",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:bc:3d:24",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-01",
+        "interface": "e1-7",
+        "mac": "aa:c1:ab:5a:79:10",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-7",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:f5:0f:1e",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-01",
+        "interface": "e1-8",
+        "mac": "aa:c1:ab:46:4a:f3",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-8",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:d9:99:bb",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-02",
+        "interface": "e1-1",
+        "mac": "aa:c1:ab:4f:67:cc",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-1",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:8b:f6:52",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-02",
+        "interface": "e1-2",
+        "mac": "aa:c1:ab:9a:f9:5e",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-2",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:4a:a0:e2",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-02",
+        "interface": "e1-3",
+        "mac": "aa:c1:ab:27:6c:eb",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-3",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:f4:f8:35",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-02",
+        "interface": "e1-4",
+        "mac": "aa:c1:ab:bd:16:c9",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-4",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:67:c7:78",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-02",
+        "interface": "e1-5",
+        "mac": "aa:c1:ab:19:65:96",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-5",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:0f:1b:41",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-02",
+        "interface": "e1-6",
+        "mac": "aa:c1:ab:29:83:35",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-6",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:75:9e:d7",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-02",
+        "interface": "e1-7",
+        "mac": "aa:c1:ab:f2:f2:4f",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-7",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:4c:e1:14",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-02",
+        "interface": "e1-8",
+        "mac": "aa:c1:ab:49:51:93",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-8",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:08:0e:3b",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-03",
+        "interface": "e1-1",
+        "mac": "aa:c1:ab:25:70:86",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-1",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:62:a0:b7",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-03",
+        "interface": "e1-2",
+        "mac": "aa:c1:ab:1a:d8:07",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-2",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:50:88:32",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-03",
+        "interface": "e1-3",
+        "mac": "aa:c1:ab:67:90:e2",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-3",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:82:cf:53",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-03",
+        "interface": "e1-4",
+        "mac": "aa:c1:ab:90:a2:01",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-4",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:05:5c:84",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-03",
+        "interface": "e1-5",
+        "mac": "aa:c1:ab:a7:7b:f2",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-5",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:16:44:cd",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-03",
+        "interface": "e1-6",
+        "mac": "aa:c1:ab:34:7d:d3",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-6",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:06:23:43",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-03",
+        "interface": "e1-7",
+        "mac": "aa:c1:ab:64:d1:61",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-7",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:62:ab:29",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-03",
+        "interface": "e1-8",
+        "mac": "aa:c1:ab:2c:95:74",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-8",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:80:28:9c",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-04",
+        "interface": "e1-1",
+        "mac": "aa:c1:ab:8a:d5:16",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-1",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:15:3d:14",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-04",
+        "interface": "e1-2",
+        "mac": "aa:c1:ab:8f:6d:d3",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-2",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:8e:cc:15",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-04",
+        "interface": "e1-3",
+        "mac": "aa:c1:ab:2f:ed:66",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-3",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:43:c4:1b",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-04",
+        "interface": "e1-4",
+        "mac": "aa:c1:ab:1f:2e:ab",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-4",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:e4:7d:b3",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-04",
+        "interface": "e1-5",
+        "mac": "aa:c1:ab:1f:d5:31",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-5",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:48:14:b1",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-04",
+        "interface": "e1-6",
+        "mac": "aa:c1:ab:39:5f:5b",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-6",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:65:68:fe",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-04",
+        "interface": "e1-7",
+        "mac": "aa:c1:ab:f5:36:76",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-7",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:1d:e3:4b",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-04",
+        "interface": "e1-8",
+        "mac": "aa:c1:ab:de:93:e4",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-8",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:7f:fd:80",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-05",
+        "interface": "e1-1",
+        "mac": "aa:c1:ab:8e:78:a0",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-1",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:b4:b0:17",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-05",
+        "interface": "e1-2",
+        "mac": "aa:c1:ab:a9:74:01",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-2",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:b1:fd:08",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-05",
+        "interface": "e1-3",
+        "mac": "aa:c1:ab:59:8e:ce",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-3",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:d0:e2:60",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-05",
+        "interface": "e1-4",
+        "mac": "aa:c1:ab:be:4c:90",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-4",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:58:25:29",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-05",
+        "interface": "e1-5",
+        "mac": "aa:c1:ab:d0:88:1c",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-5",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:65:de:c3",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-05",
+        "interface": "e1-6",
+        "mac": "aa:c1:ab:1e:da:bf",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-6",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:e6:40:58",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-05",
+        "interface": "e1-7",
+        "mac": "aa:c1:ab:63:12:3b",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-7",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:8c:4e:0a",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-05",
+        "interface": "e1-8",
+        "mac": "aa:c1:ab:e7:5a:91",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-8",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:27:de:89",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-06",
+        "interface": "e1-1",
+        "mac": "aa:c1:ab:74:ad:db",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-1",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:53:b7:c5",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-06",
+        "interface": "e1-2",
+        "mac": "aa:c1:ab:25:9b:55",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-2",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:1a:b8:ad",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-06",
+        "interface": "e1-3",
+        "mac": "aa:c1:ab:3a:82:a3",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-3",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:de:88:16",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-06",
+        "interface": "e1-4",
+        "mac": "aa:c1:ab:08:98:96",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-4",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:3a:53:60",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-06",
+        "interface": "e1-5",
+        "mac": "aa:c1:ab:95:f4:bc",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-5",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:c0:4b:65",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-06",
+        "interface": "e1-6",
+        "mac": "aa:c1:ab:c5:fa:7c",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-6",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:bc:70:73",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-06",
+        "interface": "e1-7",
+        "mac": "aa:c1:ab:e1:aa:ff",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-7",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:5c:8f:b1",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-06",
+        "interface": "e1-8",
+        "mac": "aa:c1:ab:67:0b:7c",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-8",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:5c:28:d3",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-07",
+        "interface": "e1-1",
+        "mac": "aa:c1:ab:dc:8d:1e",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-1",
+        "interface": "eth7",
+        "mac": "aa:c1:ab:9d:37:b9",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-07",
+        "interface": "e1-2",
+        "mac": "aa:c1:ab:12:82:78",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-2",
+        "interface": "eth7",
+        "mac": "aa:c1:ab:ae:20:e7",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-07",
+        "interface": "e1-3",
+        "mac": "aa:c1:ab:2b:42:b5",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-3",
+        "interface": "eth7",
+        "mac": "aa:c1:ab:86:17:48",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-07",
+        "interface": "e1-4",
+        "mac": "aa:c1:ab:f7:ea:97",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-4",
+        "interface": "eth7",
+        "mac": "aa:c1:ab:8e:de:d9",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-07",
+        "interface": "e1-5",
+        "mac": "aa:c1:ab:84:cd:ea",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-5",
+        "interface": "eth7",
+        "mac": "aa:c1:ab:28:b5:8d",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-07",
+        "interface": "e1-6",
+        "mac": "aa:c1:ab:46:57:e5",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-6",
+        "interface": "eth7",
+        "mac": "aa:c1:ab:f0:3e:77",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-07",
+        "interface": "e1-7",
+        "mac": "aa:c1:ab:0c:69:0b",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-7",
+        "interface": "eth7",
+        "mac": "aa:c1:ab:bc:9c:76",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-07",
+        "interface": "e1-8",
+        "mac": "aa:c1:ab:be:41:7f",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-8",
+        "interface": "eth7",
+        "mac": "aa:c1:ab:79:8a:f3",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-08",
+        "interface": "e1-1",
+        "mac": "aa:c1:ab:ed:7d:3f",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-1",
+        "interface": "eth8",
+        "mac": "aa:c1:ab:3a:f7:3f",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-08",
+        "interface": "e1-2",
+        "mac": "aa:c1:ab:26:b5:9b",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-2",
+        "interface": "eth8",
+        "mac": "aa:c1:ab:81:25:6e",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-08",
+        "interface": "e1-3",
+        "mac": "aa:c1:ab:b4:0a:4d",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-3",
+        "interface": "eth8",
+        "mac": "aa:c1:ab:52:fc:13",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-08",
+        "interface": "e1-4",
+        "mac": "aa:c1:ab:20:94:8d",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-4",
+        "interface": "eth8",
+        "mac": "aa:c1:ab:06:3d:32",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-08",
+        "interface": "e1-5",
+        "mac": "aa:c1:ab:0d:53:5a",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-5",
+        "interface": "eth8",
+        "mac": "aa:c1:ab:67:0d:24",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-08",
+        "interface": "e1-6",
+        "mac": "aa:c1:ab:f5:d7:44",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-6",
+        "interface": "eth8",
+        "mac": "aa:c1:ab:a9:74:e2",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-08",
+        "interface": "e1-7",
+        "mac": "aa:c1:ab:a7:8c:43",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-7",
+        "interface": "eth8",
+        "mac": "aa:c1:ab:fb:fc:31",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "rail-08",
+        "interface": "e1-8",
+        "mac": "aa:c1:ab:19:6b:dc",
+        "peer": "z"
+      },
+      "z": {
+        "node": "gpu-srv-8",
+        "interface": "eth8",
+        "mac": "aa:c1:ab:40:73:a7",
+        "peer": "a"
+      }
+    }
+  ]
+}
